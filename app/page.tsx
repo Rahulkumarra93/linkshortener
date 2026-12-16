@@ -73,7 +73,7 @@ export default function Home() {
               All your links, finally in one place.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <SignUpButton>
+              <SignUpButton mode="modal">
                 <Button size="lg" className="h-11 px-5">
                   Start for free
                   <ArrowRight data-icon="inline-end" />
@@ -233,7 +233,7 @@ export default function Home() {
                 Start with a free account. Bring your links, we’ll keep them tidy.
               </p>
             </div>
-            <SignUpButton>
+            <SignUpButton mode="modal">
               <Button size="lg" className="h-11 shrink-0 px-5">
                 Create your free account
                 <ArrowUpRight data-icon="inline-end" />

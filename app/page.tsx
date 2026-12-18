@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Show, SignUpButton } from "@clerk/nextjs";
+import Link from "next/link";
 import { LandingAuthActions } from "@/components/landing-auth-actions";
 
 const features = [
@@ -82,6 +83,15 @@ export default function Home() {
                       <ArrowRight data-icon="inline-end" />
                     </Button>
                   </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <Link
+                    href="/dashboard"
+                    className={buttonVariants({ size: "lg", className: "h-11 px-5" })}
+                  >
+                    Go to your dashboard
+                    <ArrowRight data-icon="inline-end" />
+                  </Link>
                 </Show>
               </Suspense>
               <a
@@ -246,6 +256,18 @@ export default function Home() {
                     <ArrowUpRight data-icon="inline-end" />
                   </Button>
                 </SignUpButton>
+              </Show>
+              <Show when="signed-in">
+                <Link
+                  href="/dashboard"
+                  className={buttonVariants({
+                    size: "lg",
+                    className: "h-11 shrink-0 px-5",
+                  })}
+                >
+                  Manage your links
+                  <ArrowUpRight data-icon="inline-end" />
+                </Link>
               </Show>
             </Suspense>
           </div>

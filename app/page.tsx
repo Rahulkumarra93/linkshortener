@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,7 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { SignUpButton } from "@clerk/nextjs";
+import { Show, SignUpButton } from "@clerk/nextjs";
 import { LandingAuthActions } from "@/components/landing-auth-actions";
 
 const features = [
@@ -73,12 +74,16 @@ export default function Home() {
               All your links, finally in one place.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <SignUpButton mode="modal">
-                <Button size="lg" className="h-11 px-5">
-                  Start for free
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </SignUpButton>
+              <Suspense fallback={null}>
+                <Show when="signed-out">
+                  <SignUpButton mode="modal">
+                    <Button size="lg" className="h-11 px-5">
+                      Start for free
+                      <ArrowRight data-icon="inline-end" />
+                    </Button>
+                  </SignUpButton>
+                </Show>
+              </Suspense>
               <a
                 href="#features"
                 className={buttonVariants({ variant: "outline", size: "lg", className: "h-11 px-5" })}
@@ -233,12 +238,16 @@ export default function Home() {
                 Start with a free account. Bring your links, we’ll keep them tidy.
               </p>
             </div>
-            <SignUpButton mode="modal">
-              <Button size="lg" className="h-11 shrink-0 px-5">
-                Create your free account
-                <ArrowUpRight data-icon="inline-end" />
-              </Button>
-            </SignUpButton>
+            <Suspense fallback={null}>
+              <Show when="signed-out">
+                <SignUpButton mode="modal">
+                  <Button size="lg" className="h-11 shrink-0 px-5">
+                    Create your free account
+                    <ArrowUpRight data-icon="inline-end" />
+                  </Button>
+                </SignUpButton>
+              </Show>
+            </Suspense>
           </div>
         </section>
       </main>

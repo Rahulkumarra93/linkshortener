@@ -1,9 +1,10 @@
 "use client";
 
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import Link from "next/link";
 import { ArrowUpRight, SunMoon } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export function LandingAuthActions() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -30,6 +31,12 @@ export function LandingAuthActions() {
         </SignUpButton>
       </Show>
       <Show when="signed-in">
+        <Link
+          href="/dashboard"
+          className={buttonVariants({ variant: "outline", size: "sm" })}
+        >
+          Dashboard
+        </Link>
         <UserButton />
       </Show>
     </div>

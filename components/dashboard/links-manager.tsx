@@ -143,8 +143,8 @@ export function LinksManager({ links }: { links: Link[] }) {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(17rem,0.72fr)_minmax(0,1.28fr)]">
-      <Card className="border-border/80 shadow-sm">
+    <div className="grid items-start gap-5 lg:gap-6 lg:grid-cols-[minmax(17rem,0.72fr)_minmax(0,1.28fr)]">
+      <Card className="border-border/70 bg-card/80 shadow-xl shadow-foreground/[0.04] backdrop-blur-xl transition-shadow duration-300 hover:shadow-primary/5">
         <CardHeader>
           <CardTitle>{editingId ? "Edit your link" : "Create a short link"}</CardTitle>
           <CardDescription>
@@ -206,20 +206,24 @@ export function LinksManager({ links }: { links: Link[] }) {
               </Field>
 
               {error && (
-                <Alert variant="destructive">
+                <Alert variant="destructive" className="motion-enter">
                   <AlertTitle>We couldn’t complete that action</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
               {success && (
-                <Alert>
+                <Alert className="motion-enter border-signal/20 bg-signal/5">
                   <Check aria-hidden="true" />
                   <AlertTitle>{success}</AlertTitle>
                 </Alert>
               )}
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Button type="submit" disabled={isPending}>
+                <Button
+                  type="submit"
+                  disabled={isPending}
+                  className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20"
+                >
                   {isPending ? (
                     <LoaderCircle
                       aria-hidden="true"
@@ -249,7 +253,7 @@ export function LinksManager({ links }: { links: Link[] }) {
         </CardContent>
       </Card>
 
-      <Card id="links" className="scroll-mt-6 border-border/80 shadow-sm">
+      <Card id="links" className="scroll-mt-6 border-border/70 bg-card/80 shadow-xl shadow-foreground/[0.04] backdrop-blur-xl">
         <CardHeader className="flex-row items-start justify-between gap-3">
           <div>
             <CardTitle>Your links</CardTitle>
@@ -261,7 +265,7 @@ export function LinksManager({ links }: { links: Link[] }) {
         </CardHeader>
         <CardContent>
           {deletingLink && (
-            <Alert variant="destructive" className="mb-4">
+            <Alert variant="destructive" className="motion-enter mb-4">
               <Trash2 aria-hidden="true" />
               <AlertTitle>Delete /{deletingLink.shortCode}?</AlertTitle>
               <AlertDescription className="flex flex-col gap-3">
@@ -307,75 +311,80 @@ export function LinksManager({ links }: { links: Link[] }) {
               {links.map((link, index) => (
                 <li
                   key={link.id}
-                  className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                  className="link-row group flex flex-col gap-3 rounded-xl border border-transparent px-3 py-4 transition-all duration-200 hover:border-border/80 hover:bg-muted/40 first:pt-4 last:pb-4"
                 >
-                  {index > 0 && <Separator className="mb-1" />}
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Link2 aria-hidden="true" size={17} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <NextLink
-                          href={`/${link.shortCode}`}
-                          className="font-medium text-primary underline-offset-4 hover:underline"
+                  <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-200 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
+                        <Link2 aria-hidden="true" size={17} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <NextLink
+                            href={`/${link.shortCode}`}
+                            className="rounded-md bg-primary/10 px-2 py-1 font-mono text-sm font-medium text-primary underline-offset-4 transition-colors hover:bg-primary/15 hover:underline"
+                          >
+                            /{link.shortCode}
+                          </NextLink>
+                          <span className="text-xs text-muted-foreground">
+                            Created {formatCreatedAt(link.createdAt)}
+                          </span>
+                        </div>
+                        <a
+                          href={link.originalUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-2 block max-w-full truncate text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                          title={link.originalUrl}
                         >
-                          /{link.shortCode}
-                        </NextLink>
-                        <span className="text-xs text-muted-foreground">
-                          Created {formatCreatedAt(link.createdAt)}
-                        </span>
+                          {link.originalUrl}
+                          <ArrowUpRight aria-hidden="true" className="ml-1 inline size-3" />
+                        </a>
                       </div>
-                      <a
-                        href={link.originalUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-1 block max-w-full truncate text-sm text-muted-foreground hover:text-foreground"
-                        title={link.originalUrl}
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1 pl-12 sm:pl-0">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => copyLink(link)}
+                        disabled={isPending}
+                        className="transition-colors duration-200 hover:text-primary"
+                        aria-label={`Copy short link /${link.shortCode}`}
                       >
-                        {link.originalUrl}
-                        <ArrowUpRight aria-hidden="true" className="ml-1 inline size-3" />
-                      </a>
+                        {copiedId === link.id ? (
+                          <Check aria-hidden="true" data-icon="inline-start" />
+                        ) : (
+                          <Copy aria-hidden="true" data-icon="inline-start" />
+                        )}
+                        {copiedId === link.id ? "Copied" : "Copy"}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="icon-sm"
+                        variant="ghost"
+                        onClick={() => editLink(link)}
+                        disabled={isPending}
+                        className="transition-colors duration-200 hover:text-primary"
+                        aria-label={`Edit /${link.shortCode}`}
+                      >
+                        <Pencil aria-hidden="true" />
+                      </Button>
+                      <Button
+                        type="button"
+                        size="icon-sm"
+                        variant="ghost"
+                        onClick={() => setDeletingLink(link)}
+                        disabled={isPending}
+                        className="transition-colors duration-200 hover:text-destructive"
+                        aria-label={`Delete /${link.shortCode}`}
+                      >
+                        <Trash2 aria-hidden="true" />
+                      </Button>
                     </div>
                   </div>
-
-                  <div className="flex shrink-0 items-center gap-1 pl-12 sm:pl-0">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => copyLink(link)}
-                      disabled={isPending}
-                      aria-label={`Copy short link /${link.shortCode}`}
-                    >
-                      {copiedId === link.id ? (
-                        <Check aria-hidden="true" data-icon="inline-start" />
-                      ) : (
-                        <Copy aria-hidden="true" data-icon="inline-start" />
-                      )}
-                      {copiedId === link.id ? "Copied" : "Copy"}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="icon-sm"
-                      variant="ghost"
-                      onClick={() => editLink(link)}
-                      disabled={isPending}
-                      aria-label={`Edit /${link.shortCode}`}
-                    >
-                      <Pencil aria-hidden="true" />
-                    </Button>
-                    <Button
-                      type="button"
-                      size="icon-sm"
-                      variant="ghost"
-                      onClick={() => setDeletingLink(link)}
-                      disabled={isPending}
-                      aria-label={`Delete /${link.shortCode}`}
-                    >
-                      <Trash2 aria-hidden="true" />
-                    </Button>
-                  </div>
+                  {index < links.length - 1 && <Separator className="mx-3" />}
                 </li>
               ))}
             </ul>
